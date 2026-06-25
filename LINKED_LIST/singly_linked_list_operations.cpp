@@ -35,6 +35,8 @@ void insert_tail_optimize(Node* &head,Node* &tail,int val){
   tail->next=newnode;
   tail=newnode;
 }
+
+
 void insert_any_pos(Node* &head,int idx,int val){
   Node* newnode = new Node(val);
   Node* temp = head;
@@ -84,7 +86,20 @@ void reverse_linked_list(Node* &head,Node* &tail,Node* temp){
   tail = temp;
   
 }
-void delete_at_head(Node* &head){
+void reverseLinkedList(Node* &head){
+  Node *prev=NULL;
+  Node *curr=head;
+  Node *next=NULL;
+  while(curr!=NULL){
+    next = curr->next;
+    curr->next = prev;
+    prev = curr;
+    curr = next;
+  }
+  head = prev;
+}
+
+void delete_at_head(Node* &head,Node* &tail){
   Node* deletenote = NULL;
   head = head->next;
   delete deletenote;
@@ -138,9 +153,10 @@ int main(){
     // linked_list_print(head);
    // insert_at_head(head,tail,10);
    // linked_list_print(head);
-    reverse_linked_list(head,tail,head);
-    // linked_list_print(head);
-    cout<<head->val<<" "<<tail->val;
+    // reverse_linked_list(head,tail,head);
+    // reverseLinkedList(head);
+    linked_list_print(head);
+    // cout<<head->val<<" "<<tail->val;
 
     
 return 0;
